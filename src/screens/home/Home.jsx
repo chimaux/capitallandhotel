@@ -309,6 +309,16 @@ export const Home = () => {
     },
   ];
 
+
+
+const [width, setWidth] = useState(window.innerWidth);
+
+useEffect(() => {
+  const onResize = () => setWidth(window.innerWidth);
+  window.addEventListener('resize', onResize);
+  return () => window.removeEventListener('resize', onResize);
+}, []);
+
   // Auto-slide
   useEffect(() => {
     const timer = setInterval(() => {
@@ -432,7 +442,7 @@ export const Home = () => {
 
           <div className="relative z-10 h-full flex items-center justify-center px-4">
             <div className="text-center max-w-4xl">
-              <div className={`mb-6 flex justify-center ${slides[currentSlide].title == "Escape to Serenity" ? "mt-[110px]":""}`}>
+              <div className={`mb-6 flex justify-center ${slides[currentSlide].title == "Escape to Serenity" ? "mt-[50px]":""}`}>
                 <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full border border-white/20">
                   <Star className="w-4 h-4 text-amber-400 fill-amber-400" />
                   <span className="text-white/90 text-sm font-medium">Top Rated Hotel in Ijaiye Ojokoro, Lagos</span>
@@ -443,11 +453,11 @@ export const Home = () => {
                 {slides[currentSlide].title}
               </h1>
               <p className="text-lg font-bold sm:text-xl md:text-2xl text-white mb-4 max-w-3xl mx-auto leading-relaxed drop-shadow-[0_2px_4px_rgba(0,0,0,1)]">
-                {slides[currentSlide].subtitle}
+                {width > 640 ? slides[currentSlide].subtitle:""}
               </p>
               {slides[currentSlide].highlight && (
                 <p className="text-amber-400 font-semibold text-lg md:text-xl mb-8">
-                  {slides[currentSlide].highlight}
+                  {width > 640 ? slides[currentSlide].highlight:""}
                 </p>
               )}
 
