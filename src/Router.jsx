@@ -10,8 +10,8 @@ export const Router = () => {
         <Route
           path="/"
           element={
-          
-              <Home />
+          <Layout><Home /></Layout>
+              
            
           }
         />

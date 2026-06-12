@@ -7,11 +7,11 @@ import markerIcon from 'leaflet/dist/images/marker-icon.png';
 import markerIcon2x from 'leaflet/dist/images/marker-icon-2x.png';
 import markerShadow from 'leaflet/dist/images/marker-shadow.png';
 import { 
-  ChevronLeft, ChevronRight, Star, Wifi, Coffee, Shield, Clock, 
+  ChevronLeft, ChevronRight, Star, Coffee, Shield, Clock, 
   UtensilsCrossed, Shirt, Phone, MapPin, Quote, ChevronDown, 
   PhoneCall, MessageCircle, Sparkles, BedDouble, Waves, Heart,
-  CheckCircle2, ArrowRight, Menu, X, Zap, Car, Droplets, ChefHat,
-  CalendarCheck, Users, Award, TrendingUp
+  CheckCircle2, ArrowRight, Zap, ChefHat,
+  Award, TrendingUp
 } from "lucide-react";
 
 // Fix default marker icon issue in React
@@ -29,9 +29,7 @@ export const Home = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isVisible, setIsVisible] = useState({});
   const [imageHovered, setImageHovered] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeFaq, setActiveFaq] = useState(null);
-  const [scrolled, setScrolled] = useState(false);
 
   // Hotel Schema Data
   const hotelSchema = {
@@ -319,13 +317,6 @@ export const Home = () => {
     return () => clearInterval(timer);
   }, []);
 
-  // Scroll handler for navbar
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
   // Intersection Observer for scroll animations
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -347,7 +338,6 @@ export const Home = () => {
   const prevSlide = () => setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
 
   const scrollToSection = (id) => {
-    setMobileMenuOpen(false);
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
@@ -423,92 +413,6 @@ export const Home = () => {
       </Helmet>
 
       <div className="min-h-screen bg-white font-sans text-gray-800">
-        {/* ===== NAVIGATION ===== */}
-        <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled ? 'bg-white/95 backdrop-blur-md shadow-lg border-b border-gray-100' : 'bg-transparent'
-        }`}>
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex items-center justify-between h-16 lg:h-20">
-              <a href="/" className="flex items-center gap-2">
-                <Sparkles className={`w-6 h-6 ${scrolled ? 'text-teal-700' : 'text-amber-400'}`} />
-                <span className={`text-xl font-bold tracking-tight ${scrolled ? 'text-teal-900' : 'text-white'}`}>
-                  JJCapital
-                </span>
-              </a>
-
-              {/* Desktop Nav */}
-              <div className="hidden md:flex items-center gap-8">
-                {[
-                  { label: "About", id: "about" },
-                  { label: "Services", id: "services" },
-                  { label: "Menu", id: "menu" },
-                  { label: "Reviews", id: "reviews" },
-                  { label: "Location", id: "location" },
-                  { label: "FAQ", id: "faq" },
-                ].map((item) => (
-                  <button
-                    key={item.id}
-                    onClick={() => scrollToSection(item.id)}
-                    className={`text-sm font-medium transition-colors ${
-                      scrolled ? 'text-gray-600 hover:text-teal-700' : 'text-white/80 hover:text-white'
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                ))}
-              </div>
-
-              <a
-                href={whatsappLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hidden sm:flex items-center gap-2 bg-teal-700 hover:bg-teal-800 text-white px-5 py-2.5 rounded-full text-sm font-semibold transition-all hover:shadow-lg"
-              >
-                <PhoneCall className="w-4 h-4" />
-                Book Now
-              </a>
-
-              {/* Mobile Menu Button */}
-              <button
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="md:hidden p-2"
-              >
-                {mobileMenuOpen ? (
-                  <X className={`w-6 h-6 ${scrolled ? 'text-gray-800' : 'text-white'}`} />
-                ) : (
-                  <Menu className={`w-6 h-6 ${scrolled ? 'text-gray-800' : 'text-white'}`} />
-                )}
-              </button>
-            </div>
-          </div>
-
-          {/* Mobile Menu */}
-          {mobileMenuOpen && (
-            <div className="md:hidden bg-white border-t border-gray-100 shadow-xl">
-              <div className="px-4 py-4 space-y-2">
-                {["About", "Services", "Menu", "Reviews", "Location", "FAQ"].map((item) => (
-                  <button
-                    key={item}
-                    onClick={() => scrollToSection(item.toLowerCase())}
-                    className="block w-full text-left px-4 py-3 text-gray-700 hover:bg-teal-50 hover:text-teal-700 rounded-lg font-medium transition-colors"
-                  >
-                    {item}
-                  </button>
-                ))}
-                <a
-                  href={whatsappLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 bg-teal-700 text-white px-5 py-3 rounded-full font-semibold mt-4"
-                >
-                  <PhoneCall className="w-4 h-4" />
-                  Book via WhatsApp
-                </a>
-              </div>
-            </div>
-          )}
-        </nav>
-
         {/* ===== HERO SECTION ===== */}
         <section className="relative h-screen min-h-[600px] overflow-hidden">
           {slides.map((slide, index) => (
@@ -522,7 +426,7 @@ export const Home = () => {
                 className="absolute inset-0 bg-cover bg-center"
                 style={{ backgroundImage: `url(${slide.image})` }}
               />
-              <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/40 to-black/70" />
+              <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/85" />
             </div>
           ))}
 
@@ -535,10 +439,10 @@ export const Home = () => {
                 </div>
               </div>
 
-              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight tracking-tight">
+              <h1 className="text-3xl  md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight tracking-tight">
                 {slides[currentSlide].title}
               </h1>
-              <p className="text-lg sm:text-xl md:text-2xl text-white/90 mb-4 max-w-3xl mx-auto leading-relaxed">
+              <p className="text-sm sm:text-xl md:text-2xl text-white/90 mb-4 max-w-3xl mx-auto leading-relaxed">
                 {slides[currentSlide].subtitle}
               </p>
               {slides[currentSlide].highlight && (
@@ -773,11 +677,12 @@ export const Home = () => {
               <div
                 id="room-preview"
                 data-animate
-                className={`relative transition-all duration-1000 ${
+                className={`relative transition-all duration-1000 cursor-pointer ${
                   isVisible["room-preview"] ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"
                 }`}
                 onMouseEnter={() => setImageHovered(true)}
                 onMouseLeave={() => setImageHovered(false)}
+                onClick={() => setImageHovered(prev => !prev)}
               >
                 <div className="relative rounded-2xl overflow-hidden shadow-2xl">
                   <img
@@ -796,7 +701,7 @@ export const Home = () => {
                     </div>
                   </div>
                 </div>
-                <p className="text-center text-sm text-gray-400 mt-3 italic">Hover to see another room view</p>
+                <p className="text-center text-sm text-gray-400 mt-3 italic">Hover (or tap) to see another room view</p>
               </div>
 
               <div
@@ -1197,16 +1102,7 @@ export const Home = () => {
           </div>
         </footer>
 
-        {/* Sticky WhatsApp Button */}
-        <a
-          href={whatsappLink}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="fixed bottom-6 right-6 z-50 w-14 h-14 bg-green-500 hover:bg-green-600 text-white rounded-full flex items-center justify-center shadow-xl hover:shadow-2xl transition-all hover:scale-110"
-          aria-label="Chat on WhatsApp"
-        >
-          <MessageCircle className="w-7 h-7" />
-        </a>
+
       </div>
     </>
   );

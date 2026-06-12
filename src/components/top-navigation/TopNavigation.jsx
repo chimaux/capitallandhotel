@@ -1,244 +1,142 @@
-import React, { useEffect, useState } from "react";
-import "./topNavigation.scss";
-import logo from "./logo.jpg";
-import { Link } from 'react-scroll';
-import { UseGlobalContext } from "../../Context";
-import { HiOutlineMenu } from "react-icons/hi";
-import { MdOutlineClose } from "react-icons/md";
-
-import "animate.css";
+import React, { useState, useEffect, useRef } from "react";
+import { Sparkles, PhoneCall, Menu, X, MessageCircle } from "lucide-react";
 
 export const TopNavigation = () => {
+    const [scrolled, setScrolled] = useState(false);
+  const [scrollDirection, setScrollDirection] = useState('up');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const lastScrollY = useRef(0);
 
-  const { page, set_page } = UseGlobalContext();
-  const [nav_hover, set_nav_hover] = useState("");
-  const [open_close_nav, set_open_close_nav] = useState(false);
-
-
-  const [isScrolled, setIsScrolled] = useState(false);
+  const whatsappLink = "https://wa.me/+2349072027229";
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrollPosition = window.scrollY;
-      setIsScrolled(scrollPosition > 0);
+      const currentY = window.scrollY;
+
+      // Detect scroll direction
+      if (currentY > lastScrollY.current && currentY > 50) {
+        setScrollDirection('down');
+      } else if (currentY < lastScrollY.current) {
+        setScrollDirection('up');
+      }
+
+      lastScrollY.current = currentY;
+      setScrolled(currentY > 50);
     };
 
-    window.addEventListener('scroll', handleScroll);
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-
+  const scrollToSection = (id) => {
+    setMobileMenuOpen(false);
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  };
 
   return (
-    <div className={`top-navigation-container  ${isScrolled ? 'scrolled' : ''} ${page !== "home" ?"top_nav_color":"" }`}>
-      <div
-        className={`${
-          open_close_nav === false
-            ? "mobile_nav_container"
-            : "mobile_nav_container_active"
-        } `}
-      >
-        {open_close_nav === true ? (
-          <>
-            <Link className="mnc_link_container" 
-                      to="home" 
-                      smooth={true} 
-                      duration={500} 
-                      offset={-200}
-                      style={{ cursor: 'pointer', color:"#fff"}} 
-                      onClick={()=>{
-                        set_open_close_nav(false)
-                        set_page("home")
-                      }}
-            >
+    <nav 
+      className={`fixed w-screen z-50 transition-all duration-300 overflow-hidden ${
+        scrolled 
+          ? 'bg-white/95 backdrop-blur-md shadow-lg' 
+          : 'bg-transparent'
+      } ${
+        scrollDirection === 'down' && scrolled 
+          ? '-translate-y-full' 
+          : 'translate-y-0'
+      }
+      
+   
+      
+      
+      `}
+      // style={{ paddingTop: 'env(safe-area-inset-top)' }}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16 lg:h-20">
+          <a href="/" className="flex items-center gap-2">
+            <Sparkles className={`w-6 h-6 ${scrolled ? 'text-teal-700' : 'text-amber-400'}`} />
+            <span className={`text-xl font-bold tracking-tight ${scrolled ? 'text-teal-900' : 'text-white'}`}>
+              JJCapital
+            </span>
+          </a>
 
-              <div
-                className={`mlc_item `}
+          {/* Desktop Nav */}
+          <div className="hidden md:flex items-center gap-8">
+            {[
+              { label: "About", id: "about" },
+              { label: "Services", id: "services" },
+              { label: "Menu", id: "menu" },
+              { label: "Reviews", id: "reviews" },
+              { label: "Location", id: "location" },
+              { label: "FAQ", id: "faq" },
+            ].map((item) => (
+              <button
+                key={item.id}
+                onClick={() => scrollToSection(item.id)}
+                className={`text-sm font-medium transition-colors ${
+                  scrolled ? 'text-gray-600 hover:text-teal-700' : 'text-white/80 hover:text-white'
+                }`}
               >
-                Home
-              </div>
-            </Link>
-            <Link className="mnc_link_container" 
-                   to="about" 
-                   smooth={true} 
-                   duration={500} 
-                   
-                   style={{ cursor: 'pointer', color:"#fff" }} 
-                   onClick={()=>set_open_close_nav(false)}
-            >
-              <div
-                className={`mlc_item `}
-              >
-                About
-              </div>
-            </Link>
-        
-            <Link className="mnc_link_container"       
-                to="services" 
-            smooth={true} 
-            duration={500} 
-            offset={-200}
-            style={{ cursor: 'pointer',color:"#fff" }}
-            onClick={()=>{
-              set_open_close_nav(false)
-              set_page("services")
-            }}
-            >
-              <div
-                className={`mlc_item `}
-              >
-               Services
-              </div>
-            </Link>
-            <Link className="mnc_link_container"       
-                to="our-meals" 
-            smooth={true} 
-            duration={500} 
-            offset={-200}
-            style={{ cursor: 'pointer',color:"#fff" }}
-            onClick={()=>{
-              set_open_close_nav(false)
-              set_page("our-meals")
-            }}
-            >
-              <div
-                className={`mlc_item `}
-              >
-                Our delicacies
-              </div>
-            </Link>
-          </>
-        ) : (
-          ""
-        )}
+                {item.label}
+              </button>
+            ))}
+          </div>
+
+          <a
+            href={whatsappLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:flex items-center gap-2 bg-teal-700 hover:bg-teal-800 text-white px-5 py-2.5 rounded-full text-sm font-semibold transition-all hover:shadow-lg"
+          >
+            <PhoneCall className="w-4 h-4" />
+            Book Now
+          </a>
+
+          {/* Mobile Menu Button */}
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className={`md:hidden p-2 rounded-lg transition-all duration-300 ${
+              scrolled 
+                ? 'text-gray-800 hover:bg-gray-100' 
+                : 'text-white bg-black/30 backdrop-blur-sm hover:bg-black/50'
+            }`}
+            aria-label="Toggle menu"
+          >
+            {mobileMenuOpen ? (
+              <X className="w-6 h-6" />
+            ) : (
+              <Menu className="w-6 h-6" />
+            )}
+          </button>
+        </div>
       </div>
-      <div className="tnc-logo-container">
-<div style={{
-  borderRadius:"50%",
-  overflow:"hidden"
-}}>
-<Link to="/">
-          <img src={logo} alt="" className="tlc-logo" />
-        </Link>
-</div>
-        <div className="tlc-text">JJCapital Land Hotel & Suites</div>
-      </div>
-      {open_close_nav === false ? (
-        <HiOutlineMenu
-          onClick={() => set_open_close_nav(true)}
-          className="animate__animated animate__fadeIn menu-icon"
-          style={{
-            zIndex:999
-          }}
-        />
-      ) : (
-        <MdOutlineClose
-          onClick={() => set_open_close_nav(false)}
-          className="animate__animated animate__fadeIn menu-icon"
-          style={{
-            zIndex:999
-          }}
-        />
+
+      {/* Mobile Menu */}
+      {mobileMenuOpen && (
+        <div className="md:hidden bg-white border-t border-gray-100 shadow-xl">
+          <div className="px-4 py-4 space-y-2">
+            {["About", "Services", "Menu", "Reviews", "Location", "FAQ"].map((item) => (
+              <button
+                key={item}
+                onClick={() => scrollToSection(item.toLowerCase())}
+                className="block w-full text-left px-4 py-3 text-gray-700 hover:bg-teal-50 hover:text-teal-700 rounded-lg font-medium transition-colors"
+              >
+                {item}
+              </button>
+            ))}
+            <a
+              href={whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-2 bg-teal-700 text-white px-5 py-3 rounded-full font-semibold mt-4"
+            >
+              <PhoneCall className="w-4 h-4" />
+              Book via WhatsApp
+            </a>
+          </div>
+        </div>
       )}
-
-      <div className="tnc-nav-links-container">
-        <ul className="tnlc-navlist">
-          <Link
-            className="tn-link"
-            onMouseEnter={() => set_nav_hover("home")}
-            onMouseLeave={() => set_nav_hover("")}
-            to="home" 
-            smooth={true} 
-            duration={500} 
-            offset={-200}
-            style={{ cursor: 'pointer' }} 
-          >
-            <li className={`nav-li `}>
-              Home
-            </li>
-            <div
-              className={` ${
-                nav_hover === "home"
-                  ? "custom-top-nav-border-hover"
-                  : "custom-top-nav-border"
-              }`}
-            ></div>
-          </Link>
-          <Link
-            className="tn-link"
-            onMouseEnter={() => set_nav_hover("about")}
-            onMouseLeave={() => set_nav_hover("")}
-            to="about" 
-            smooth={true} 
-            duration={500} 
-            offset={-200}
-            style={{ cursor: 'pointer' }} 
-          >
-            {" "}
-                    
-            <li className={`nav-li `}>
-             About
-            </li>
-
-            <div
-              className={` ${
-                nav_hover === "about"
-                  ? "custom-top-nav-border-hover "
-                  : "custom-top-nav-border"
-              }`}
-            ></div>
-          </Link>
-          <Link
-            className="tn-link"
-            onMouseEnter={() => set_nav_hover("services")}
-            onMouseLeave={() => set_nav_hover("")}
-            to="services" 
-            smooth={true} 
-            duration={500} 
-            offset={-200}
-            style={{ cursor: 'pointer' }} 
-          >
-            {" "}
-                    
-            <li className={`nav-li `}>
-             Services
-            </li>
-
-            <div
-              className={` ${
-                nav_hover === "services"
-                  ? "custom-top-nav-border-hover "
-                  : "custom-top-nav-border"
-              }`}
-            ></div>
-          </Link>
-          <Link
-            className="tn-link"
-            onMouseEnter={() => set_nav_hover("our-meals")}
-            onMouseLeave={() => set_nav_hover("")}
-            to="our-meals" 
-            smooth={true} 
-            duration={500} 
-            offset={-200}
-            style={{ cursor: 'pointer' }} 
-          >
-            <li className={`nav-li`}>
-              Our delicacies
-            </li>
-            <div
-              className={` ${
-                nav_hover === "our-meals"
-                  ? "custom-top-nav-border-hover"
-                  : "custom-top-nav-border"
-              }`}
-            ></div>
-          </Link>
-        </ul>
-      </div>
-    </div>
+    </nav>
   );
 };
 

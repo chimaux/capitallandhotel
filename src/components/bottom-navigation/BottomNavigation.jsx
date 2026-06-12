@@ -1,35 +1,19 @@
 import React from "react";
-import "./bottom.scss";
-import telegram from "./telegram.png";
-// import twitter from "./twitter.png";
+import { MessageCircle } from "lucide-react";
 
 export const BottomNavigation = () => {
-  return (
-    <div className="footer">
-      <div className="top_bottom">
-      {/*   <a
-          href="https://t.me/+GpVvIv3hAqszM2M0"
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{ textDecoration: "none", color: "#fff" }}
-        >
-          <img src={telegram} alt="" className="two_icons" />
-        </a> */}
-        {/* <a
-          href="https://t.me/+GpVvIv3hAqszM2M0"
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{ textDecoration: "none", color: "#fff" }}
-        >
-           <img src={twitter} alt="" className="two_icons" />
-        </a> */}
+  const whatsappLink = "https://wa.me/+2349072027229";
 
-     
-      </div>
-      <div className="bottom_bottom">
-        copyright &copy; 2025 JJCapital Land Hotel & Suites
-      </div>
-    </div>
+  return (
+    <a
+      href={whatsappLink}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="fixed bottom-6 right-6 z-50 w-14 h-14 bg-green-500 hover:bg-green-600 text-white rounded-full flex items-center justify-center shadow-xl hover:shadow-2xl transition-all hover:scale-110"
+      aria-label="Chat on WhatsApp"
+    >
+      <MessageCircle className="w-7 h-7" />
+    </a>
   );
 };
 
