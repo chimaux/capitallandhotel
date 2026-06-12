@@ -220,7 +220,7 @@ export const Home = () => {
   const slides = [
     {
       image: "./jjcapital-land-hotel-exterior-ijaiye-lagos.jpg",
-      title: "Escape to Serenity in Lagos",
+      title: "Escape to Serenity",
       subtitle: "No meetings, just massages. Your perfect getaway at JJCapital Land Hotel, Ijaiye Ojokoro.",
       highlight: "Affordable luxury from ₦12,000/night — Book via WhatsApp",
     },
@@ -432,7 +432,7 @@ export const Home = () => {
 
           <div className="relative z-10 h-full flex items-center justify-center px-4">
             <div className="text-center max-w-4xl">
-              <div className="mb-6 flex justify-center">
+              <div className={`mb-6 flex justify-center ${slides[currentSlide].title == "Escape to Serenity" ? "mt-[110px]":""}`}>
                 <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full border border-white/20">
                   <Star className="w-4 h-4 text-amber-400 fill-amber-400" />
                   <span className="text-white/90 text-sm font-medium">Top Rated Hotel in Ijaiye Ojokoro, Lagos</span>
@@ -442,7 +442,7 @@ export const Home = () => {
               <h1 className="text-3xl  md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight tracking-tight">
                 {slides[currentSlide].title}
               </h1>
-              <p className="text-sm sm:text-xl md:text-2xl text-white/90 mb-4 max-w-3xl mx-auto leading-relaxed">
+              <p className="text-sm sm:text-xl md:text-2xl text-white mb-4 max-w-3xl mx-auto leading-relaxed drop-shadow-[0_2px_4px_rgba(0,0,0,1)]">
                 {slides[currentSlide].subtitle}
               </p>
               {slides[currentSlide].highlight && (
