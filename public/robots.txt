@@ -1,0 +1,27 @@
+# robots.txt for JJCapital Land Hotel
+# https://jjcapitalhotel.com/robots.txt
+
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://jjcapitalhotel.com/sitemap.xml
+
+# Disallow admin and utility paths
+Disallow: /admin/
+Disallow: /api/
+Disallow: /_next/
+Disallow: /404
+Disallow: /500
+
+# Allow Google Image bot
+User-agent: Googlebot-Image
+Allow: /
+
+# Allow Google Mobile bot
+User-agent: Googlebot-Mobile
+Allow: /
+
+# Crawl-delay for slower bots (optional)
+User-agent: Bingbot
+Crawl-delay: 1

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+
+  <!-- Homepage -->
+  <url>
+    <loc>https://jjcapitalhotel.com/</loc>
+    <lastmod>2026-06-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://jjcapitalhotel.com/heroImage1.jpg</image:loc>
+      <image:title>JJCapital Land Hotel Exterior - Luxury Hotel in Ijaiye Ojokoro Lagos</image:title>
+      <image:caption>Beautiful hotel building in Ojokoro Ijaiye, Lagos Nigeria</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://jjcapitalhotel.com/building.jpg</image:loc>
+      <image:title>JJCapital Hotel Building - Affordable Accommodation Lagos</image:title>
+      <image:caption>JJCapital Land Hotel & Suites building exterior view</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://jjcapitalhotel.com/room.jpg</image:loc>
+      <image:title>JJCapital Hotel Room - Comfortable Stay in Lagos</image:title>
+      <image:caption>Air-conditioned hotel room with fresh linens in Ijaiye</image:caption>
+    </image:image>
+  </url>
+
+  <!-- About Section (anchor page) -->
+  <url>
+    <loc>https://jjcapitalhotel.com/#about</loc>
+    <lastmod>2026-06-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Services Section -->
+  <url>
+    <loc>https://jjcapitalhotel.com/#services</loc>
+    <lastmod>2026-06-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Menu Section -->
+  <url>
+    <loc>https://jjcapitalhotel.com/#menu</loc>
+    <lastmod>2026-06-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Reviews Section -->
+  <url>
+    <loc>https://jjcapitalhotel.com/#reviews</loc>
+    <lastmod>2026-06-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Location Section -->
+  <url>
+    <loc>https://jjcapitalhotel.com/#location</loc>
+    <lastmod>2026-06-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- FAQ Section -->
+  <url>
+    <loc>https://jjcapitalhotel.com/#faq</loc>
+    <lastmod>2026-06-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+</urlset>
