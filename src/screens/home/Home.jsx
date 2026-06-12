@@ -442,7 +442,7 @@ export const Home = () => {
               <h1 className="text-3xl  md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight tracking-tight">
                 {slides[currentSlide].title}
               </h1>
-              <p className="text-lg sm:text-xl md:text-2xl text-white mb-4 max-w-3xl mx-auto leading-relaxed drop-shadow-[0_2px_4px_rgba(0,0,0,1)]">
+              <p className="text-lg font-bold sm:text-xl md:text-2xl text-white mb-4 max-w-3xl mx-auto leading-relaxed drop-shadow-[0_2px_4px_rgba(0,0,0,1)]">
                 {slides[currentSlide].subtitle}
               </p>
               {slides[currentSlide].highlight && (
