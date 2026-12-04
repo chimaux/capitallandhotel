@@ -1,4 +1,5 @@
-import { useState } from "react";
+
+import { useState, useEffect } from "react";
 import {
   FaHotel,
   FaBriefcase,
@@ -11,14 +12,10 @@ import {
   FaWhatsapp,
   FaArrowLeft,
 } from "react-icons/fa";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 // ==========================================
 // WHATSAPP CONFIGURATION
-// Replace with the hotel's WhatsApp number.
-// Nigerian format: 234 followed by the number,
-// without the leading zero.
-// Example: 2348012345678
 // ==========================================
 
 const whatsappNumber = "2349072027229";
@@ -28,7 +25,6 @@ const getWhatsAppLink = (message) =>
 
 // ==========================================
 // JOB CONFIGURATION
-// Edit this section to add, remove or update jobs.
 // ==========================================
 
 const jobs = [
@@ -62,7 +58,6 @@ const jobs = [
     ],
     qualifications: "Minimum of secondary school education.",
   },
-
   {
     id: 2,
     title: "Housekeeper",
@@ -107,6 +102,10 @@ function JobCard({ job }) {
   const applyMessage = `Hello Capital Land Hotel, I am interested in applying for the ${job.title} position. Please share more information about the application process.`;
 
   const applyLink = getWhatsAppLink(applyMessage);
+
+  const toggleExpanded = () => {
+    setExpanded((prev) => !prev);
+  };
 
   return (
     <article className="bg-white border border-gray-200 rounded-2xl overflow-hidden hover:shadow-xl transition-shadow duration-300">
@@ -158,7 +157,8 @@ function JobCard({ job }) {
         {/* Expandable Job Details */}
         <div className="border-t border-gray-100 mt-6 pt-5">
           <button
-            onClick={() => setExpanded(!expanded)}
+            type="button"
+            onClick={toggleExpanded}
             className="flex items-center justify-between w-full text-left font-semibold text-gray-800 hover:text-teal-700 transition-colors"
             aria-expanded={expanded}
           >
@@ -251,7 +251,8 @@ function JobCard({ job }) {
           </a>
 
           <button
-            onClick={() => setExpanded(!expanded)}
+            type="button"
+            onClick={toggleExpanded}
             className="px-6 py-3 rounded-lg border border-gray-300 text-gray-700 font-semibold hover:bg-gray-50 transition-colors"
           >
             {expanded ? "Show less" : "Read more"}
@@ -267,6 +268,17 @@ function JobCard({ job }) {
 // ==========================================
 
 export default function Jobs() {
+  const location = useLocation();
+
+  // Automatically scroll to the top when entering this page.
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "smooth",
+    });
+  }, [location.pathname]);
+
   const generalApplicationMessage =
     "Hello Capital Land Hotel, I am interested in your current job vacancies. Please share more information about the application process.";
 
@@ -276,19 +288,18 @@ export default function Jobs() {
       <section className="relative bg-[#18251f] text-white overflow-hidden">
         <div className="absolute inset-0 opacity-10">
           <div className="absolute -right-20 -top-20 w-96 h-96 border border-white rounded-full" />
-
           <div className="absolute -right-10 -top-10 w-72 h-72 border border-white rounded-full" />
         </div>
 
         <div className="relative max-w-7xl mx-auto px-6 md:px-10 py-20 md:py-28">
           <div className="max-w-3xl">
-            <Link to={"/"}>
-                <div className="flex items-center gap-2 text-teal-200 text-sm font-semibold uppercase tracking-widest mb-5">
-             <FaArrowLeft/> <FaHotel />
-              Capital Land Hotel
-            </div>
+            <Link to="/">
+              <div className="flex items-center gap-2 text-teal-200 text-sm font-semibold uppercase tracking-widest mb-5">
+                <FaArrowLeft />
+                <FaHotel />
+                Capital Land Hotel
+              </div>
             </Link>
-        
 
             <h1 className="text-4xl md:text-6xl font-bold leading-tight">
               Build Your Career
@@ -341,7 +352,6 @@ export default function Jobs() {
             <p className="text-2xl font-bold text-gray-900">
               {jobs.length}
             </p>
-
             <p className="text-sm text-gray-500">
               Job Roles
             </p>
@@ -351,7 +361,6 @@ export default function Jobs() {
             <p className="text-2xl font-bold text-gray-900">
               {jobs.reduce((total, job) => total + job.openings, 0)}
             </p>
-
             <p className="text-sm text-gray-500">
               Available Positions
             </p>
