@@ -1,34 +1,32 @@
+
 import React from "react";
 import { Route, Routes } from "react-router-dom";
+
 import Home from "./screens/home/Home";
+import Jobs from "./screens/jobs/Jobs";
 import Layout from "./components/layout/Layout";
 
 export const Router = () => {
   return (
-    <div>
-      <Routes>
-        <Route
-          path="/"
-          element={
-          <Layout><Home /></Layout>
-              
-           
-          }
-        />
-   
-        <Route
-          path="/#about"
-          element={
-           
-              <Home />
- 
-          }
-        />
-   
+    <Routes>
+      <Route
+        path="/"
+        element={
+          <Layout>
+            <Home />
+          </Layout>
+        }
+      />
 
-       
-      </Routes>
-    </div>
+      <Route
+        path="/jobs"
+        element={
+        
+            <Jobs />
+         
+        }
+      />
+    </Routes>
   );
 };
 
