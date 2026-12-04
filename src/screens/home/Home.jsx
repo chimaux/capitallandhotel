@@ -6,13 +6,20 @@ import 'leaflet/dist/leaflet.css';
 import markerIcon from 'leaflet/dist/images/marker-icon.png';
 import markerIcon2x from 'leaflet/dist/images/marker-icon-2x.png';
 import markerShadow from 'leaflet/dist/images/marker-shadow.png';
-import { 
-  ChevronLeft, ChevronRight, Star, Coffee, Shield, Clock, 
-  UtensilsCrossed, Shirt, Phone, MapPin, Quote, ChevronDown, 
+import {
+  ChevronLeft, ChevronRight, Star, Coffee, Shield, Clock,
+  UtensilsCrossed, Shirt, Phone, MapPin, Quote, ChevronDown,
   PhoneCall, MessageCircle, Sparkles, BedDouble, Waves, Heart,
   CheckCircle2, ArrowRight, Zap, ChefHat,
   Award, TrendingUp
 } from "lucide-react";
+import { Link } from "react-router-dom";
+
+
+
+
+
+
 
 // Fix default marker icon issue in React
 const DefaultIcon = L.icon({
@@ -119,7 +126,7 @@ export const Home = () => {
         "name": "What are the room rates at JJCapital Land Hotel?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Our room rates range from ₦12,000 to ₦15,000 per night, depending on the room type and season. All rooms include complimentary breakfast, air conditioning, and 24/7 power supply."
+          "text": "Our room rates range from ₦15,000 to ₦20,000 per night, depending on the room type and season. All rooms include complimentary breakfast, air conditioning, and 24/7 power supply."
         }
       },
       {
@@ -222,7 +229,7 @@ export const Home = () => {
       image: "./jjcapital-land-hotel-exterior-ijaiye-lagos.jpg",
       title: "Escape to Serenity",
       subtitle: "No meetings, just massages. Your perfect getaway at JJCapital Land Hotel, Ijaiye Ojokoro.",
-      highlight: "Affordable luxury from ₦12,000/night — Book via WhatsApp",
+      highlight: "Affordable luxury from ₦15,000/night — Book via WhatsApp",
     },
     {
       image: "./heroImage2.jpg",
@@ -289,7 +296,7 @@ export const Home = () => {
   const faqs = [
     {
       q: "What are the room rates at JJCapital Land Hotel?",
-      a: "Our room rates range from ₦12,000 to ₦15,000 per night, depending on the room type and season. All rooms include complimentary breakfast, air conditioning, and 24/7 power supply."
+      a: "Our room rates range from ₦15,000 to ₦20,000 per night, depending on the room type and season. All rooms include complimentary breakfast, air conditioning, and 24/7 power supply."
     },
     {
       q: "Is the hotel located in a safe area of Lagos?",
@@ -311,13 +318,13 @@ export const Home = () => {
 
 
 
-const [width, setWidth] = useState(window.innerWidth);
+  const [width, setWidth] = useState(window.innerWidth);
 
-useEffect(() => {
-  const onResize = () => setWidth(window.innerWidth);
-  window.addEventListener('resize', onResize);
-  return () => window.removeEventListener('resize', onResize);
-}, []);
+  useEffect(() => {
+    const onResize = () => setWidth(window.innerWidth);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
   // Auto-slide
   useEffect(() => {
@@ -361,7 +368,7 @@ useEffect(() => {
         {/* Primary Meta Tags */}
         <title>JJCapital Land Hotel & Suites | Affordable Luxury Hotel in Ijaiye Ojokoro, Lagos</title>
         <meta name="title" content="JJCapital Land Hotel & Suites | Affordable Luxury Hotel in Ijaiye Ojokoro, Lagos" />
-        <meta name="description" content="Book JJCapital Land Hotel in Ijaiye Ojokoro, Lagos. 12 beautiful rooms from ₦12,000/night. 24/7 power, bar, restaurant, free WiFi & CCTV security. Reserve via WhatsApp +234 907 202 7229." />
+        <meta name="description" content="Book JJCapital Land Hotel in Ijaiye Ojokoro, Lagos. 12 beautiful rooms from ₦15,000/night. 24/7 power, bar, restaurant, free WiFi & CCTV security. Reserve via WhatsApp +234 907 202 7229." />
         <meta name="keywords" content="hotel in Lagos, hotel in Ijaiye, hotel in Ojokoro, affordable hotel Lagos, JJCapital Hotel, budget hotel Lagos, hotel near me Lagos, rooms in Ijaiye, best hotel Ojokoro, hotel with 24/7 power Lagos, hotel with bar Lagos, hotel with restaurant Lagos" />
         <meta name="author" content="JJCapital Land Hotel & Suites" />
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -378,7 +385,7 @@ useEffect(() => {
         <meta property="og:type" content="business.business" />
         <meta property="og:url" content="https://capitallandhotel.com/" />
         <meta property="og:title" content="JJCapital Land Hotel & Suites | Affordable Luxury in Ijaiye Ojokoro, Lagos" />
-        <meta property="og:description" content="Escape the hustle of Lagos at JJCapital Land Hotel. 12 beautiful rooms, bar, restaurant & 24/7 power. Book from ₦12,000/night via WhatsApp." />
+        <meta property="og:description" content="Escape the hustle of Lagos at JJCapital Land Hotel. 12 beautiful rooms, bar, restaurant & 24/7 power. Book from ₦15,000/night via WhatsApp." />
         <meta property="og:image" content="https://capitallandhotel.com/og-image.jpg" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
@@ -397,7 +404,7 @@ useEffect(() => {
         <meta property="twitter:card" content="summary_large_image" />
         <meta property="twitter:url" content="https://capitallandhotel.com/" />
         <meta property="twitter:title" content="JJCapital Land Hotel & Suites | Affordable Luxury in Lagos" />
-        <meta property="twitter:description" content="Book your stay at JJCapital Land Hotel, Ijaiye Ojokoro. 12 rooms, bar, restaurant & 24/7 power from ₦12,000/night." />
+        <meta property="twitter:description" content="Book your stay at JJCapital Land Hotel, Ijaiye Ojokoro. 12 rooms, bar, restaurant & 24/7 power from ₦15,000/night." />
         <meta property="twitter:image" content="https://capitallandhotel.com/og-image.jpg" />
 
         {/* Mobile & Theme */}
@@ -428,9 +435,8 @@ useEffect(() => {
           {slides.map((slide, index) => (
             <div
               key={index}
-              className={`absolute inset-0 transition-opacity duration-1000 ${
-                index === currentSlide ? "opacity-100" : "opacity-0"
-              }`}
+              className={`absolute inset-0 transition-opacity duration-1000 ${index === currentSlide ? "opacity-100" : "opacity-0"
+                }`}
             >
               <div
                 className="absolute inset-0 bg-cover bg-center"
@@ -442,7 +448,7 @@ useEffect(() => {
 
           <div className="relative z-10 h-full flex items-center justify-center px-4">
             <div className="text-center max-w-4xl">
-              <div className={`mb-6 flex justify-center ${slides[currentSlide].title == "Escape to Serenity" ? "mt-[50px]":""}`}>
+              <div className={`mb-6 flex justify-center ${slides[currentSlide].title == "Escape to Serenity" ? "mt-[50px]" : ""}`}>
                 <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full border border-white/20">
                   <Star className="w-4 h-4 text-amber-400 fill-amber-400" />
                   <span className="text-white/90 text-sm font-medium">Top Rated Hotel in Ijaiye Ojokoro, Lagos</span>
@@ -453,11 +459,11 @@ useEffect(() => {
                 {slides[currentSlide].title}
               </h1>
               <p className="text-lg font-bold sm:text-xl md:text-2xl text-white mb-4 max-w-3xl mx-auto leading-relaxed drop-shadow-[0_2px_4px_rgba(0,0,0,1)]">
-                {width > 640 ? slides[currentSlide].subtitle:""}
+                {width > 640 ? slides[currentSlide].subtitle : ""}
               </p>
               {slides[currentSlide].highlight && (
                 <p className="text-amber-400 font-semibold text-lg md:text-xl mb-8">
-                  {width > 640 ? slides[currentSlide].highlight:""}
+                  {width > 640 ? slides[currentSlide].highlight : ""}
                 </p>
               )}
 
@@ -517,9 +523,8 @@ useEffect(() => {
               <button
                 key={index}
                 onClick={() => setCurrentSlide(index)}
-                className={`h-2 rounded-full transition-all duration-500 ${
-                  index === currentSlide ? "w-8 bg-amber-400" : "w-2 bg-white/50 hover:bg-white/80"
-                }`}
+                className={`h-2 rounded-full transition-all duration-500 ${index === currentSlide ? "w-8 bg-amber-400" : "w-2 bg-white/50 hover:bg-white/80"
+                  }`}
                 aria-label={`Go to slide ${index + 1}`}
               />
             ))}
@@ -539,7 +544,7 @@ useEffect(() => {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
               {[
                 { value: "12", label: "Beautiful Rooms", icon: <BedDouble className="w-5 h-5" /> },
-                { value: "₦12k", label: "Starting Price/Night", icon: <TrendingUp className="w-5 h-5" /> },
+                { value: "₦15k", label: "Starting Price/Night", icon: <TrendingUp className="w-5 h-5" /> },
                 { value: "24/7", label: "Power & Front Desk", icon: <Zap className="w-5 h-5" /> },
                 { value: "100%", label: "Guest Satisfaction", icon: <Award className="w-5 h-5" /> },
               ].map((stat, i) => (
@@ -562,23 +567,22 @@ useEffect(() => {
               <div
                 id="about-text"
                 data-animate
-                className={`transition-all duration-1000 ${
-                  isVisible["about-text"] ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"
-                }`}
+                className={`transition-all duration-1000 ${isVisible["about-text"] ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"
+                  }`}
               >
                 <div className="flex items-center gap-2 mb-4">
                   <div className="w-12 h-0.5 bg-amber-500" />
                   <span className="text-amber-600 font-semibold text-sm uppercase tracking-wider">About Us</span>
                 </div>
                 <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-teal-900 mb-6 leading-tight">
-                  JJCapital Land Hotel & Suites 
+                  JJCapital Land Hotel & Suites
                 </h2>
-                <p className="text-lg text-amber-600 font-medium mb-4">
+                <p className="text-lg text-gray-700 font-medium mb-4">
                   Welcome to JJCapital Land Hotel, locally known as Capital land Hotel — Ijaiye Ojokoro, Lagos. A Hidden Gem of Serenity & Style!
                 </p>
                 <p className="text-gray-600 leading-relaxed mb-6">
-                  Escape the hustle of Lagos and unwind in tranquil luxury where exceptional service meets affordability. 
-                  With 12 beautifully appointed rooms, a vibrant bar, and a homely kitchen serving delicious meals, 
+                  Escape the hustle of Lagos and unwind in tranquil luxury where exceptional service meets affordability.
+                  With 12 beautifully appointed rooms, a vibrant bar, and a homely kitchen serving delicious meals,
                   we offer a personalized retreat designed for comfort and relaxation in the heart of Ojokoro Ijaiye.
                 </p>
 
@@ -612,9 +616,8 @@ useEffect(() => {
               <div
                 id="about-image"
                 data-animate
-                className={`relative transition-all duration-1000 delay-300 ${
-                  isVisible["about-image"] ? "opacity-100 translate-x-0" : "opacity-0 translate-x-10"
-                }`}
+                className={`relative transition-all duration-1000 delay-300 ${isVisible["about-image"] ? "opacity-100 translate-x-0" : "opacity-0 translate-x-10"
+                  }`}
               >
                 <div className="relative rounded-2xl overflow-hidden shadow-2xl">
                   <img
@@ -639,6 +642,94 @@ useEffect(() => {
           </div>
         </section>
 
+        {/* Jobs */}
+        {/* ===== CAREERS / JOBS SECTION ===== */}
+<section id="careers" className="py-20 lg:py-24 bg-white">
+  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="grid lg:grid-cols-2 gap-12 items-center">
+
+      {/* Text Content */}
+      <div>
+        <div className="flex items-center gap-2 mb-4">
+          <div className="w-12 h-0.5 bg-amber-500" />
+          <span className="text-amber-600 font-semibold text-sm uppercase tracking-wider">
+            Careers at JJCapital
+          </span>
+        </div>
+
+        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-teal-900 mb-6 leading-tight">
+          Grow Your Career With Us
+        </h2>
+
+        <p className="text-gray-600 leading-relaxed mb-5">
+          At JJCapital Land Hotel & Suites, we believe great hospitality starts
+          with great people. We're always looking for dedicated, friendly, and
+          hardworking individuals who are passionate about creating memorable
+          guest experiences.
+        </p>
+
+        <p className="text-gray-600 leading-relaxed mb-8">
+          Whether you're experienced in hospitality or looking to grow your
+          skills, explore our current job openings and discover an opportunity
+          to become part of our team.
+        </p>
+
+        <Link
+          to="/jobs"
+          className="inline-flex items-center gap-2 bg-teal-700 hover:bg-teal-800 text-white px-8 py-3.5 rounded-full font-semibold transition-all hover:shadow-lg hover:-translate-y-0.5"
+        >
+          See More
+          <ArrowRight className="w-5 h-5" />
+        </Link>
+      </div>
+
+      {/* Careers Highlight Card */}
+      <div className="relative">
+        <div className="bg-teal-900 rounded-2xl p-8 sm:p-10 text-white shadow-xl">
+          <div className="w-14 h-14 bg-amber-500/20 rounded-xl flex items-center justify-center mb-6">
+            <Heart className="w-7 h-7 text-amber-400" />
+          </div>
+
+          <h3 className="text-2xl sm:text-3xl font-bold mb-4">
+            Be Part of Something Special
+          </h3>
+
+          <p className="text-teal-100 leading-relaxed mb-8">
+            Join a team that values teamwork, professionalism, excellent
+            service, and personal growth. Help us make every guest's stay
+            comfortable and memorable.
+          </p>
+
+          <div className="space-y-4">
+            {[
+              "Friendly and supportive work environment",
+              "Opportunities to develop your skills",
+              "Make a difference in guest experiences",
+            ].map((item, index) => (
+              <div key={index} className="flex items-center gap-3">
+                <CheckCircle2 className="w-5 h-5 text-amber-400 flex-shrink-0" />
+                <span className="text-teal-50 text-sm sm:text-base">
+                  {item}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-8 pt-6 border-t border-teal-700">
+            <p className="text-amber-400 font-semibold text-sm">
+              Your next opportunity could start here.
+            </p>
+          </div>
+        </div>
+
+        {/* Decorative Accent */}
+        <div className="absolute -bottom-3 -right-3 w-24 h-24 bg-amber-500/10 rounded-2xl -z-10" />
+      </div>
+
+    </div>
+  </div>
+</section>
+
         {/* ===== SERVICES SECTION ===== */}
         <section id="services" className="py-20 lg:py-28 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -662,9 +753,8 @@ useEffect(() => {
                   key={i}
                   data-animate
                   id={`service-${i}`}
-                  className={`group bg-gray-50 hover:bg-teal-700 rounded-2xl p-6 transition-all duration-500 hover:shadow-xl hover:-translate-y-2 ${
-                    isVisible[`service-${i}`] ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-                  }`}
+                  className={`group bg-gray-50 hover:bg-teal-700 rounded-2xl p-6 transition-all duration-500 hover:shadow-xl hover:-translate-y-2 ${isVisible[`service-${i}`] ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+                    }`}
                   style={{ transitionDelay: `${i * 100}ms` }}
                 >
                   <div className="w-14 h-14 bg-teal-100 group-hover:bg-white/20 rounded-xl flex items-center justify-center mb-4 transition-colors">
@@ -687,9 +777,8 @@ useEffect(() => {
               <div
                 id="room-preview"
                 data-animate
-                className={`relative transition-all duration-1000 cursor-pointer ${
-                  isVisible["room-preview"] ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"
-                }`}
+                className={`relative transition-all duration-1000 cursor-pointer ${isVisible["room-preview"] ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"
+                  }`}
                 onMouseEnter={() => setImageHovered(true)}
                 onMouseLeave={() => setImageHovered(false)}
                 onClick={() => setImageHovered(prev => !prev)}
@@ -706,7 +795,7 @@ useEffect(() => {
                     <div className="bg-white/90 backdrop-blur-sm rounded-xl p-4">
                       <p className="text-sm text-gray-500 mb-1">Room Rates</p>
                       <p className="text-2xl font-bold text-teal-900">
-                        ₦12,000 — ₦15,000 <span className="text-sm font-normal text-gray-500">/ night</span>
+                        ₦15,000 — ₦20,000 <span className="text-sm font-normal text-gray-500">/ night</span>
                       </p>
                     </div>
                   </div>
@@ -717,15 +806,14 @@ useEffect(() => {
               <div
                 id="room-text"
                 data-animate
-                className={`transition-all duration-1000 delay-200 ${
-                  isVisible["room-text"] ? "opacity-100 translate-x-0" : "opacity-0 translate-x-10"
-                }`}
+                className={`transition-all duration-1000 delay-200 ${isVisible["room-text"] ? "opacity-100 translate-x-0" : "opacity-0 translate-x-10"
+                  }`}
               >
                 <h3 className="text-3xl sm:text-4xl font-bold text-teal-900 mb-6">
                   Rooms Designed for Rest
                 </h3>
                 <p className="text-gray-600 leading-relaxed mb-6">
-                  Each of our 12 rooms is thoughtfully designed to provide the perfect balance of comfort and style. 
+                  Each of our 12 rooms is thoughtfully designed to provide the perfect balance of comfort and style.
                   With premium bedding, modern amenities, and a peaceful atmosphere, you'll wake up refreshed every morning at our Ijaiye hotel.
                 </p>
                 <div className="grid grid-cols-2 gap-4 mb-8">
@@ -773,9 +861,8 @@ useEffect(() => {
                   key={i}
                   data-animate
                   id={`meal-${i}`}
-                  className={`group bg-teal-800/50 hover:bg-teal-800 border border-teal-700/50 rounded-2xl p-6 transition-all duration-500 hover:shadow-xl hover:-translate-y-1 ${
-                    isVisible[`meal-${i}`] ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-                  }`}
+                  className={`group bg-teal-800/50 hover:bg-teal-800 border border-teal-700/50 rounded-2xl p-6 transition-all duration-500 hover:shadow-xl hover:-translate-y-1 ${isVisible[`meal-${i}`] ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+                    }`}
                   style={{ transitionDelay: `${i * 80}ms` }}
                 >
                   <div className="flex items-start justify-between mb-3">
@@ -837,9 +924,8 @@ useEffect(() => {
                   key={i}
                   data-animate
                   id={`testimonial-${i}`}
-                  className={`bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-500 hover:-translate-y-2 ${
-                    isVisible[`testimonial-${i}`] ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-                  }`}
+                  className={`bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-500 hover:-translate-y-2 ${isVisible[`testimonial-${i}`] ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+                    }`}
                   style={{ transitionDelay: `${i * 150}ms` }}
                 >
                   <Quote className="w-10 h-10 text-amber-200 mb-4" />
@@ -887,9 +973,8 @@ useEffect(() => {
                   key={i}
                   data-animate
                   id={`faq-${i}`}
-                  className={`border border-gray-200 rounded-xl overflow-hidden transition-all duration-500 ${
-                    isVisible[`faq-${i}`] ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-                  }`}
+                  className={`border border-gray-200 rounded-xl overflow-hidden transition-all duration-500 ${isVisible[`faq-${i}`] ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+                    }`}
                   style={{ transitionDelay: `${i * 100}ms` }}
                 >
                   <button
@@ -936,9 +1021,8 @@ useEffect(() => {
             <div
               id="map-container"
               data-animate
-              className={`rounded-2xl overflow-hidden shadow-2xl border border-gray-200 transition-all duration-1000 ${
-                isVisible["map-container"] ? "opacity-100 scale-100" : "opacity-0 scale-95"
-              }`}
+              className={`rounded-2xl overflow-hidden shadow-2xl border border-gray-200 transition-all duration-1000 ${isVisible["map-container"] ? "opacity-100 scale-100" : "opacity-0 scale-95"
+                }`}
             >
               <MapContainer
                 center={hotelLocation}
@@ -1050,6 +1134,12 @@ useEffect(() => {
                     </button>
                   ))}
                 </div>
+  <Link
+  to="/jobs"
+  className="text-teal-300 hover:text-amber-500 transition-colors"
+>
+  Careers / Jobs
+</Link>
               </div>
 
               <div>
