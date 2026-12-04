@@ -334,22 +334,35 @@ export const Home = () => {
     return () => clearInterval(timer);
   }, []);
 
-  // Intersection Observer for scroll animations
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setIsVisible((prev) => ({ ...prev, [entry.target.id]: true }));
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
+// Intersection Observer for scroll animations
+useEffect(() => {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setIsVisible((prev) => ({
+            ...prev,
+            [entry.target.id]: true,
+          }));
 
-    document.querySelectorAll('[data-animate]').forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
+          // Stop observing once the animation has been triggered
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      threshold: 0.15,
+      rootMargin: "0px 0px -50px 0px",
+    }
+  );
+
+  document.querySelectorAll("[data-animate]").forEach((el) => {
+    observer.observe(el);
+  });
+
+  return () => observer.disconnect();
+}, []);
+
 
   const nextSlide = () => setCurrentSlide((prev) => (prev + 1) % slides.length);
   const prevSlide = () => setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
@@ -642,14 +655,21 @@ export const Home = () => {
           </div>
         </section>
 
-        {/* Jobs */}
-        {/* ===== CAREERS / JOBS SECTION ===== */}
+{/* ===== CAREERS / JOBS SECTION ===== */}
 <section id="careers" className="py-20 lg:py-24 bg-white">
   <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div className="grid lg:grid-cols-2 gap-12 items-center">
 
       {/* Text Content */}
-      <div>
+      <div
+        id="careers-text"
+        data-animate
+        className={`transition-all duration-1000 ${
+          isVisible["careers-text"]
+            ? "opacity-100 translate-x-0"
+            : "opacity-0 -translate-x-10"
+        }`}
+      >
         <div className="flex items-center gap-2 mb-4">
           <div className="w-12 h-0.5 bg-amber-500" />
           <span className="text-amber-600 font-semibold text-sm uppercase tracking-wider">
@@ -684,8 +704,17 @@ export const Home = () => {
       </div>
 
       {/* Careers Highlight Card */}
-      <div className="relative">
+      <div
+        id="careers-card"
+        data-animate
+        className={`relative transition-all duration-1000 delay-300 ${
+          isVisible["careers-card"]
+            ? "opacity-100 translate-x-0 scale-100"
+            : "opacity-0 translate-x-10 scale-95"
+        }`}
+      >
         <div className="bg-teal-900 rounded-2xl p-8 sm:p-10 text-white shadow-xl">
+
           <div className="w-14 h-14 bg-amber-500/20 rounded-xl flex items-center justify-center mb-6">
             <Heart className="w-7 h-7 text-amber-400" />
           </div>
@@ -706,7 +735,17 @@ export const Home = () => {
               "Opportunities to develop your skills",
               "Make a difference in guest experiences",
             ].map((item, index) => (
-              <div key={index} className="flex items-center gap-3">
+              <div
+                key={index}
+                className={`flex items-center gap-3 transition-all duration-700 ${
+                  isVisible["careers-card"]
+                    ? "opacity-100 translate-y-0"
+                    : "opacity-0 translate-y-5"
+                }`}
+                style={{
+                  transitionDelay: `${isVisible["careers-card"] ? 400 + index * 150 : 0}ms`,
+                }}
+              >
                 <CheckCircle2 className="w-5 h-5 text-amber-400 flex-shrink-0" />
                 <span className="text-teal-50 text-sm sm:text-base">
                   {item}
@@ -729,6 +768,7 @@ export const Home = () => {
     </div>
   </div>
 </section>
+
 
         {/* ===== SERVICES SECTION ===== */}
         <section id="services" className="py-20 lg:py-28 bg-white">
